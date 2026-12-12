@@ -29,9 +29,7 @@ for eid,groups in P.items():
     ex['NEW']=[c for c in ex.get('NEW',[]) if c in used]
     for r in ('reset','reset2'):
         if r in ex: ex[r]=[x for x in ex[r] if x in keep]
-    tag='<span id="total" hidden></span>'
-    ex['sub']=ex['sub'].replace(tag,'')+' · 핵심 %d문항'%len(ex['Q'])+tag
-    ex['key']=KEYS.get(eid,'woori-exam-%s-core150-v1'%eid)
+    ex['key']=KEYS.get(eid,'woori-exam-%s-v2'%eid)
     out[eid]=ex
     print('ok',eid,ex['name'],len(ex['Q']),dict(Counter(q['c'] for q in ex['Q'])),dict(Counter(q['t'] for q in ex['Q'])))
 js=json.dumps(out,ensure_ascii=False,separators=(',',':')).replace('</','\\u003c/').replace('<','\\u003c')
@@ -47,8 +45,7 @@ s=s[:m.start()]+'const EXAM_ORDER='+json.dumps(order)+';'+s[m.end():]
 m=re.search(r'if\(!EXAMS\[EXID\]\)EXID="[^"]*";',s); assert m
 s=s[:m.start()]+'if(!EXAMS[EXID])EXID=%s;'%json.dumps(order[0])+s[m.end():]
 # 지난 조원용 사이트가 저장해 둔 탭(12/08)에 갇히지 않도록 마지막 탭 기억 키를 따로 쓴다
-rep('"woori-exam-cur"','"woori-exam-core-cur"',3)
+rep('"woori-exam-cur"','"woori-exam-tab"',3)
 s=s.replace(',["mock","모의고사 20"]]',']')  # 내부 사이트에서 이미 빠졌으면 그냥 넘어감
-rep('<title>우리은행 신입행원 시험 대비</title>','<title>핵심 150 · 우리은행 신입행원</title>')
-rep('document.title=EXM.name+" · 우리은행 신입행원";','document.title=EXM.name+" · 핵심 150 · 우리은행 신입행원";')
+# 화면에는 원본 사이트와 다른 표시(제목·부제 등)를 넣지 않는다
 open(dst,'w',encoding='utf-8').write(s)
