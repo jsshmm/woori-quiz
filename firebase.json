@@ -1,0 +1,16 @@
+{
+  "hosting": [
+    {
+      "site": "woori-quiz",
+      "public": "site/public",
+      "ignore": ["**/.*"],
+      "headers": [{ "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+    },
+    {
+      "site": "woori-quiz-core",
+      "public": "core150/public",
+      "ignore": ["**/.*"],
+      "headers": [{ "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+    }
+  ]
+}
