@@ -211,7 +211,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- exam tabs ---------- */
-$("ttl").textContent=EXM.title;$("sub").innerHTML=EXM.sub;document.title=EXM.name+" · 우리은행 신입행원";
+$("ttl").textContent=EXM.name;$("sub").innerHTML=EXM.sub;document.title=EXM.name+" · 우리은행 신입행원";
 $("exams").innerHTML=EXAM_ORDER.map(k=>`<a href="#${encodeURIComponent(k)}" data-exam="${k}"${k===EXID?' aria-current="page"':""}>${esc(EXAMS[k].name)}<span class="cnt">${EXAMS[k].Q.length}</span></a>`).join("");
 $("exams").addEventListener("click",e=>{const a=e.target.closest("a[data-exam]");if(!a)return;e.preventDefault();const k=a.dataset.exam;if(k===EXID)return;try{localStorage.setItem("woori-exam-cur",k)}catch(x){}location.hash=k;location.reload()});
 window.addEventListener("hashchange",()=>{const k=decodeURIComponent(location.hash.slice(1));if(EXAMS[k]&&k!==EXID)location.reload()});
