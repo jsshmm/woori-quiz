@@ -28,7 +28,7 @@ def rep(a,b):
     global s
     assert s.count(a)==1,a
     s=s.replace(a,b)
-rep('const EXAM_ORDER=["q3","1208","1203"];','const EXAM_ORDER=["1208"];')
+rep('const EXAM_ORDER=["1217","q3","1208","1203"];','const EXAM_ORDER=["1208"];')
 rep('<nav class="exams" id="exams" aria-label="시험"></nav>','<nav class="exams" id="exams" aria-label="시험" hidden style="display:none"></nav>')
 rep('<p class="sub" id="sub"></p>','<p class="sub" id="sub" hidden style="display:none"></p>')
 s=s.replace(',["mock","모의고사 20"]]',']')  # 내부 사이트에서 이미 빠졌으면 그냥 넘어감
