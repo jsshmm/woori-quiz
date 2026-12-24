@@ -408,7 +408,7 @@ function paintHead(){
   $("ctrl").hidden=view==="stat";
   const chs=CH.filter(c=>inSubj({c:c[0]},S.f.s));
   $("ch").innerHTML=`<option value="all">${S.f.s==="all"?"전체 단원":SUBJ.find(x=>x[0]===S.f.s)[1]+" 전체"}</option>`+chs.map(c=>`<option value="${c[0]}"${c[0]===S.f.c?" selected":""}>${c[1]} · ${c[2]}${NEWCH.has(c[0])?" (새 단원)":""} — ${poolFor("all",c[0]).length}문항</option>`).join("");
-  $("ch").value=S.f.c;$("ch").hidden=CH.length<2;
+  $("ch").value=S.f.c;document.querySelectorAll("#ch,label[for=ch]").forEach(x=>{x.hidden=CH.length<2});
   const p=poolFor(S.f.s,S.f.c);
   const cnt={seq:p.length,rand:p.length,new:p.filter(q=>!rec(q.id)).length,wrong:p.filter(q=>lastNo(q.id)).length,bm:p.filter(q=>S.b[q.id]).length,mock:Math.min(20,p.length)};
   const special=!!S.cur&&(S.cur.startsWith("k:")||S.cur.startsWith("x:"));
